@@ -1,0 +1,239 @@
+# Global, Continental, and Country Compliance & Security Frameworks
+frameworks:
+  - id: ISO27001_2022
+    name: ISO/IEC 27001:2022
+    version: "2022"
+    jurisdiction_code: GLOBAL
+    industries: ["all"]
+    effective_date: "2022-10-25"
+    summary: International Information Security Management System (ISMS) standard with Annex A organizational, people, physical, and technological controls.
+    source_url: https://www.iso.org/standard/27001
+
+  - id: CIS_AWS_V5
+    name: CIS AWS Foundations Benchmark
+    version: "v5.0.0"
+    jurisdiction_code: GLOBAL
+    industries: ["all"]
+    effective_date: "2025-11-01"
+    summary: Prescriptive security configuration baseline for AWS IAM, Storage, Logging, Monitoring, and Networking natively integrated with AWS Security Hub CSPM.
+    source_url: https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html
+
+  - id: NIST_CSF_2
+    name: NIST Cybersecurity Framework
+    version: "2.0"
+    jurisdiction_code: GLOBAL
+    industries: ["all"]
+    effective_date: "2024-02-26"
+    summary: Outcome-driven framework across Govern, Identify, Protect, Detect, Respond, and Recover functions.
+    source_url: https://www.nist.gov/cyberframework
+
+  - id: SOC2
+    name: AICPA SOC 2 Trust Services Criteria
+    version: "2017/2022"
+    jurisdiction_code: GLOBAL
+    industries: ["saas", "fintech", "ai", "all"]
+    effective_date: "2022-10-01"
+    summary: Security, Availability, Processing Integrity, Confidentiality, and Privacy controls required by enterprise B2B SaaS buyers.
+    source_url: https://www.aicpa-cima.com/
+
+  - id: PCI_DSS_4_0_1
+    name: PCI DSS
+    version: "4.0.1"
+    jurisdiction_code: GLOBAL
+    industries: ["fintech", "banking", "ecommerce"]
+    effective_date: "2024-06-01"
+    summary: Payment Card Industry Data Security Standard governing encryption, network segmentation, MFA, and logging for cardholder data environments.
+    source_url: https://www.pcisecuritystandards.org/
+
+  - id: ISO_22989
+    name: ISO/IEC 22989 & AI Impact Governance
+    version: "2022/2023"
+    jurisdiction_code: GLOBAL
+    industries: ["ai"]
+    effective_date: "2023-01-01"
+    summary: AI terminology, system lifecycle risk management, provenance logging, and model safety guardrails for cloud AI pipelines.
+    source_url: https://www.iso.org/standard/74296.html
+
+  - id: AWS_WAF_PILLARS
+    name: AWS Well-Architected Framework (Security & Cost Optimization)
+    version: "2025/2026"
+    jurisdiction_code: GLOBAL
+    industries: ["all"]
+    effective_date: "2026-01-01"
+    summary: AWS architectural best practices for zero-trust security, sustainability, operational excellence, and cost-efficient resource consumption.
+    source_url: https://docs.aws.amazon.com/wellarchitected/latest/framework/
+
+  # India & Asia
+  - id: IN_DPDP
+    name: India Digital Personal Data Protection Act & Rules
+    version: "Act 2023 / Rules 2025-2027"
+    jurisdiction_code: IN
+    industries: ["all"]
+    effective_date: "2025-11-13"
+    summary: Regulates digital personal data processing in India; mandates security safeguards, data minimization/erasure, breach notification, and phased Consent Manager / full enforcement through May 2027.
+    source_url: https://www.meity.gov.in/
+
+  - id: IN_CERT_IN
+    name: CERT-In Cyber Security Directions
+    version: "2022"
+    jurisdiction_code: IN
+    industries: ["all"]
+    effective_date: "2022-06-27"
+    summary: Mandates 6-hour cyber incident reporting, 180-day ICT log retention strictly inside Indian jurisdiction, and NTP clock sync to NIC/NPL.
+    source_url: https://www.cert-in.org.in/
+
+  - id: IN_RBI
+    name: RBI Data Localization & Cyber Security Framework
+    version: "2018-2025"
+    jurisdiction_code: IN
+    industries: ["fintech", "banking"]
+    effective_date: "2018-04-06"
+    summary: Requires payment system data and regulated financial records to be stored exclusively in India (ap-south-1 / ap-south-2) with immutable audit trails.
+    source_url: https://www.rbi.org.in/
+
+  - id: SG_MAS_TRM
+    name: MAS Technology Risk Management Guidelines
+    version: "2021"
+    jurisdiction_code: SG
+    industries: ["fintech", "banking"]
+    effective_date: "2021-01-18"
+    summary: Monetary Authority of Singapore guidelines on cloud governance, encryption, privileged access, and resilience testing.
+    source_url: https://www.mas.gov.sg/
+
+  - id: SG_PDPA
+    name: Singapore Personal Data Protection Act
+    version: "2020-2024"
+    jurisdiction_code: SG
+    industries: ["all"]
+    effective_date: "2021-02-01"
+    summary: Protection, retention limitation, and cross-border transfer safeguards for personal data in Singapore.
+    source_url: https://www.pdpc.gov.sg/
+
+  - id: AU_CPS234
+    name: APRA CPS 234 & Essential Eight
+    version: "2019-2025"
+    jurisdiction_code: AU
+    industries: ["fintech", "banking", "public_sector", "all"]
+    effective_date: "2019-07-01"
+    summary: Information security capability, MFA, patching, and immutable backup requirements for Australian regulated entities.
+    source_url: https://www.apra.gov.au/
+
+  - id: JP_APPI
+    name: Japan Act on the Protection of Personal Information
+    version: "2022"
+    jurisdiction_code: JP
+    industries: ["all"]
+    effective_date: "2022-04-01"
+    summary: Data protection, security control actions, and international transfer rules in Japan.
+    source_url: https://www.ppc.go.jp/
+
+  # Europe & UK
+  - id: EU_GDPR
+    name: EU General Data Protection Regulation (GDPR)
+    version: "2016/679"
+    jurisdiction_code: EU
+    industries: ["all"]
+    effective_date: "2018-05-25"
+    summary: Articles 5, 25, 32, 33, and Chapter V enforcing privacy by design, encryption, 72h breach reporting, and EU data residency/adequacy.
+    source_url: https://gdpr-info.eu/
+
+  - id: EU_NIS2
+    name: EU NIS2 Directive
+    version: "2022/2555"
+    jurisdiction_code: EU
+    industries: ["all"]
+    effective_date: "2024-10-18"
+    summary: EU-wide cybersecurity risk management, MFA, encryption, supply-chain security, backup continuity, and 24h/72h incident notification.
+    source_url: https://digital-strategy.ec.europa.eu/
+
+  - id: EU_DORA
+    name: EU Digital Operational Resilience Act (DORA)
+    version: "2022/2554"
+    jurisdiction_code: EU
+    industries: ["fintech", "banking"]
+    effective_date: "2025-01-17"
+    summary: Strict ICT risk management, immutable audit logging, third-party cloud governance, and resilience testing for EU financial institutions.
+    source_url: https://eur-lex.europa.eu/
+
+  - id: EU_AI_ACT
+    name: EU Artificial Intelligence Act
+    version: "2024/1689 (2025-2027 Rollout)"
+    jurisdiction_code: EU
+    industries: ["ai"]
+    effective_date: "2026-08-02"
+    summary: Risk-tiered AI governance mandating model transparency, guardrails, data lineage, and logging for GPAI and high-risk AI systems.
+    source_url: https://artificialintelligenceact.eu/
+
+  - id: UK_GDPR
+    name: UK GDPR & NCSC Cloud Security Principles
+    version: "2021-2025"
+    jurisdiction_code: UK
+    industries: ["all"]
+    effective_date: "2021-01-01"
+    summary: UK data protection and National Cyber Security Centre 14 cloud security principles emphasizing separation, encryption, and UK residency.
+    source_url: https://www.ncsc.gov.uk/
+
+  # North America
+  - id: US_HIPAA
+    name: US HIPAA Security Rule
+    version: "45 CFR Part 164"
+    jurisdiction_code: US
+    industries: ["healthcare"]
+    effective_date: "2005-04-20"
+    summary: Technical safeguards (access control, audit controls, integrity, transmission security, encryption) for Protected Health Information (PHI).
+    source_url: https://www.hhs.gov/hipaa/
+
+  - id: US_CCPA
+    name: California CCPA / CPRA
+    version: "2023"
+    jurisdiction_code: US
+    industries: ["all"]
+    effective_date: "2023-01-01"
+    summary: Reasonable security procedures, data minimization, and consumer data protection obligations.
+    source_url: https://cppa.ca.gov/
+
+  - id: CA_PIPEDA
+    name: Canada PIPEDA
+    version: "2000-2024"
+    jurisdiction_code: CA
+    industries: ["all"]
+    effective_date: "2000-04-13"
+    summary: Safeguards principle requiring protection against loss/theft and unauthorized access, disclosure, or modification.
+    source_url: https://www.priv.gc.ca/
+
+  # MEA & LATAM
+  - id: AE_PDPL
+    name: UAE Federal Decree-Law No. 45 (PDPL) & NESA
+    version: "2021-2025"
+    jurisdiction_code: AE
+    industries: ["all"]
+    effective_date: "2022-01-02"
+    summary: UAE data protection and critical infrastructure encryption/residency safeguards.
+    source_url: https://u.ae/
+
+  - id: SA_NCA_ECC
+    name: Saudi NCA Essential Cybersecurity Controls & PDPL
+    version: "ECC-2:2024"
+    jurisdiction_code: SA
+    industries: ["all"]
+    effective_date: "2024-01-01"
+    summary: Strict in-kingdom cloud residency, privileged access security, cryptography, and logging rules in Saudi Arabia.
+    source_url: https://nca.gov.sa/
+
+  - id: BR_LGPD
+    name: Brazil LGPD (Law No. 13.709/2018)
+    version: "2018-2024"
+    jurisdiction_code: BR
+    industries: ["all"]
+    effective_date: "2020-09-18"
+    summary: Technical and administrative security measures, incident notification, and cross-border safeguards under ANPD.
+    source_url: https://www.gov.br/anpd/
+
+  - id: ZA_POPIA
+    name: South Africa POPIA
+    version: "2021"
+    jurisdiction_code: ZA
+    industries: ["all"]
+    effective_date: "2021-07-01"
+    summary: Condition 7 security safeguards ensuring integrity and confidentiality of personal information.
+    source_url: https://inforegulator.org.za/

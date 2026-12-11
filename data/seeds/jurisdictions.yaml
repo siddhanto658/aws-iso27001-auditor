@@ -1,0 +1,288 @@
+# Global, Continental, and Country Jurisdictions with AWS Region Residency & Incident SLAs
+jurisdictions:
+  - code: GLOBAL
+    name: Global Baseline
+    scope_type: global
+    parent_continent: null
+    allowed_aws_regions:
+      - ap-south-1
+      - ap-south-2
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-northeast-1
+      - eu-central-1
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-north-1
+      - us-east-1
+      - us-east-2
+      - us-west-2
+      - ca-central-1
+      - me-central-1
+      - sa-east-1
+      - af-south-1
+    residency_strictness: flexible
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: Universal baseline covering ISO/IEC 27001:2022, CIS AWS Foundations, NIST CSF 2.0, SOC 2, and AWS Well-Architected.
+
+  # Continents / Macro-Regions
+  - code: AS
+    name: Asia
+    scope_type: continent
+    parent_continent: null
+    allowed_aws_regions:
+      - ap-south-1
+      - ap-south-2
+      - ap-southeast-1
+      - ap-southeast-3
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-east-1
+    residency_strictness: sectoral_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 180
+    notes: Asian regional cloud residency baseline. Strict localization applies in India (RBI/CERT-In) and sectoral financial zones.
+
+  - code: APAC
+    name: Asia-Pacific
+    scope_type: continent
+    parent_continent: null
+    allowed_aws_regions:
+      - ap-south-1
+      - ap-south-2
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-southeast-3
+      - ap-southeast-4
+      - ap-northeast-1
+      - ap-northeast-2
+    residency_strictness: sectoral_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: APAC cross-border privacy & financial governance baseline (CBPR, MAS TRM, APRA CPS 234).
+
+  - code: EU
+    name: European Union / EEA
+    scope_type: continent
+    parent_continent: null
+    allowed_aws_regions:
+      - eu-central-1
+      - eu-central-2
+      - eu-west-1
+      - eu-west-3
+      - eu-north-1
+      - eu-south-1
+      - eu-south-2
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: GDPR Chapter V transfer limits, NIS2 24h early-warning / 72h reporting, DORA financial resilience, and EU AI Act transparency/governance.
+
+  - code: NA
+    name: North America
+    scope_type: continent
+    parent_continent: null
+    allowed_aws_regions:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - ca-central-1
+      - ca-west-1
+    residency_strictness: sectoral_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: Sectoral regulations (HIPAA, PCI DSS, FedRAMP, CCPA/CPRA, PIPEDA).
+
+  - code: MEA
+    name: Middle East & Africa
+    scope_type: continent
+    parent_continent: null
+    allowed_aws_regions:
+      - me-central-1
+      - me-south-1
+      - il-central-1
+      - af-south-1
+    residency_strictness: strict_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: Strict national cloud localization regimes in Saudi Arabia (NCA ECC/SAMA), UAE (PDPL/DIFC), and South Africa (POPIA).
+
+  - code: LATAM
+    name: Latin America
+    scope_type: continent
+    parent_continent: null
+    allowed_aws_regions:
+      - sa-east-1
+      - mx-central-1
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: LGPD and regional data protection standards.
+
+  # Countries
+  - code: IN
+    name: India
+    scope_type: country
+    parent_continent: AS
+    allowed_aws_regions:
+      - ap-south-1
+      - ap-south-2
+    residency_strictness: strict_localization
+    breach_notification_hours: 6
+    min_log_retention_days: 180
+    notes: CERT-In requires 6-hour cyber incident reporting and 180-day ICT log retention within India; RBI mandates local payment data storage; DPDP Rules phased rollout (2025-2027).
+
+  - code: UK
+    name: United Kingdom
+    scope_type: country
+    parent_continent: EU
+    allowed_aws_regions:
+      - eu-west-2
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: UK GDPR, Data Protection Act 2018, and NCSC Cloud Security Principles. eu-west-2 (London) preferred for UK data sovereignty.
+
+  - code: DE
+    name: Germany
+    scope_type: country
+    parent_continent: EU
+    allowed_aws_regions:
+      - eu-central-1
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: EU GDPR + BDSG + BSI C5 cloud compliance baseline; eu-central-1 (Frankfurt) preferred.
+
+  - code: FR
+    name: France
+    scope_type: country
+    parent_continent: EU
+    allowed_aws_regions:
+      - eu-west-3
+      - eu-central-1
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: EU GDPR + CNIL + ANSSI SecNumCloud guidance; eu-west-3 (Paris) preferred.
+
+  - code: IE
+    name: Ireland
+    scope_type: country
+    parent_continent: EU
+    allowed_aws_regions:
+      - eu-west-1
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: EU GDPR / DPC + NIS2 + DORA baseline.
+
+  - code: US
+    name: United States
+    scope_type: country
+    parent_continent: NA
+    allowed_aws_regions:
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+    residency_strictness: sectoral_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: HIPAA (healthcare), PCI DSS (payments), FedRAMP (public sector), CCPA/CPRA (California).
+
+  - code: CA
+    name: Canada
+    scope_type: country
+    parent_continent: NA
+    allowed_aws_regions:
+      - ca-central-1
+      - ca-west-1
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: PIPEDA & Canadian Centre for Cyber Security cloud guardrails.
+
+  - code: SG
+    name: Singapore
+    scope_type: country
+    parent_continent: APAC
+    allowed_aws_regions:
+      - ap-southeast-1
+    residency_strictness: sectoral_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: Singapore PDPA + MAS Technology Risk Management (TRM) Guidelines for financial institutions.
+
+  - code: AU
+    name: Australia
+    scope_type: country
+    parent_continent: APAC
+    allowed_aws_regions:
+      - ap-southeast-2
+      - ap-southeast-4
+    residency_strictness: sectoral_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: Privacy Act, APRA CPS 234 (finance), and ACSC Essential Eight.
+
+  - code: JP
+    name: Japan
+    scope_type: country
+    parent_continent: APAC
+    allowed_aws_regions:
+      - ap-northeast-1
+      - ap-northeast-3
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: Japan APPI + ISMAP cloud security baseline.
+
+  - code: AE
+    name: United Arab Emirates
+    scope_type: country
+    parent_continent: MEA
+    allowed_aws_regions:
+      - me-central-1
+    residency_strictness: strict_localization
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: UAE PDPL, DIFC Data Protection Law, and UAE NESA Information Assurance Standards.
+
+  - code: SA
+    name: Saudi Arabia
+    scope_type: country
+    parent_continent: MEA
+    allowed_aws_regions:
+      - me-south-1
+      - me-central-1
+    residency_strictness: strict_localization
+    breach_notification_hours: 24
+    min_log_retention_days: 365
+    notes: Saudi PDPL + NCA Essential Cybersecurity Controls (ECC) + SAMA CSF strict cloud localization.
+
+  - code: BR
+    name: Brazil
+    scope_type: country
+    parent_continent: LATAM
+    allowed_aws_regions:
+      - sa-east-1
+    residency_strictness: adequacy_required
+    breach_notification_hours: 48
+    min_log_retention_days: 365
+    notes: Brazil LGPD (Lei Geral de Protecao de Dados) and BACEN cyber mandates.
+
+  - code: ZA
+    name: South Africa
+    scope_type: country
+    parent_continent: MEA
+    allowed_aws_regions:
+      - af-south-1
+    residency_strictness: adequacy_required
+    breach_notification_hours: 72
+    min_log_retention_days: 365
+    notes: Protection of Personal Information Act (POPIA); af-south-1 (Cape Town) preferred.

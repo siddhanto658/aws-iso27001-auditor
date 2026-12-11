@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudAegis Audit Report — {{ report.profile.company_name }}</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --pass: #22c55e;
+      --warn: #f59e0b;
+      --fail: #ef4444;
+      --crit: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { margin: 0 0 0.25rem 0; font-size: 1.65rem; color: #f8fafc; }
+    h2 { margin: 2rem 0 0.75rem 0; font-size: 1.2rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .card-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .card-value { font-size: 1.85rem; font-weight: 700; margin-top: 0.25rem; color: #f8fafc; }
+    .alert {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid var(--fail);
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1rem;
+      font-size: 0.92rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-PASS, .badge-ADOPTED { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .badge-WARN, .badge-PARTIAL { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge-FAIL, .badge-NOT_ADOPTED { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge-NOT_APPLICABLE { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .badge-CRITICAL { background: #7f1d1d; color: #fee2e2; }
+    .badge-HIGH { background: #9a3412; color: #ffedd5; }
+    .badge-MEDIUM { background: #854d0e; color: #fef3c7; }
+    .badge-LOW { background: #1e3a8a; color: #dbeafe; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 10px; overflow: hidden; margin-bottom: 1.5rem; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin: 0.35rem 0;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84em; }
+    .bar-bg { background: var(--surface-alt); height: 8px; border-radius: 4px; width: 110px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 0.5rem; }
+    .bar-fill { background: var(--accent); height: 100%; }
+    .small { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>CloudAegis (`aws-audit`) Security, GRC &amp; FinOps Report</h1>
+    <div class="meta">
+      <strong>Organization:</strong> {{ report.profile.company_name }} ({{ report.profile.industry | upper }}) |
+      <strong>Account:</strong> <code>{{ report.account_id }}</code> |
+      <strong>Source:</strong> <code>{{ report.source_mode }}</code> |
+      <strong>Run ID:</strong> <code>{{ report.run_id }}</code> |
+      <strong>Generated:</strong> {{ report.generated_at }}
+    </div>
+  </header>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-label">Overall Score</div>
+      <div class="card-value">{{ report.overall_score }}%</div>
+    </div>
+    <div class="card">
+      <div class="card-label">GRC Compliance Score</div>
+      <div class="card-value">{{ report.compliance_score }}%</div>
+    </div>
+    <div class="card">
+      <div class="card-label">FinOps Efficiency</div>
+      <div class="card-value">{{ report.finops_score }}%</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Est. Monthly Savings</div>
+      <div class="card-value">${{ "%.2f"|format(report.est_monthly_savings_usd) }}</div>
+      <div class="small">${{ "%.2f"|format(report.est_annual_savings_usd) }} / yr estimated</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Open Risks (Fail + Warn)</div>
+      <div class="card-value">{{ report.severity_counts.CRITICAL + report.severity_counts.HIGH }} Crit/High</div>
+      <div class="small">{{ report.status_counts.FAIL }} Fail / {{ report.status_counts.WARN }} Warn / {{ report.status_counts.PASS }} Pass</div>
+    </div>
+  </div>
+
+  {% if report.jurisdiction_context.residency_drift_regions %}
+  <div class="alert">
+    <strong>DATA RESIDENCY DRIFT DETECTED:</strong> Active resources found in <code>{{ report.jurisdiction_context.residency_drift_regions | join(", ") }}</code>, outside approved regions <code>{{ report.jurisdiction_context.allowed_aws_regions | join(", ") }}</code>. Strictest breach SLA: <strong>{{ report.jurisdiction_context.strictest_breach_sla_hours }}h</strong>; log retention minimum: <strong>{{ report.jurisdiction_context.required_min_log_retention_days }} days</strong>.
+  </div>
+  {% endif %}
+
+  <h2>1. Jurisdiction &amp; Regulatory Footprint</h2>
+  <p class="small">
+    <strong>Operating Countries:</strong> {{ report.jurisdiction_context.operating_countries | join(", ") }} |
+    <strong>Customer Regions:</strong> {{ report.jurisdiction_context.customer_regions | join(", ") or "Same" }} |
+    <strong>Effective Jurisdictions:</strong> {{ report.jurisdiction_context.effective_jurisdiction_codes | join(", ") }} |
+    <strong>Approved Regions:</strong> <code>{{ report.jurisdiction_context.allowed_aws_regions | join(", ") }}</code> |
+    <strong>Breach SLA:</strong> {{ report.jurisdiction_context.strictest_breach_sla_hours }}h |
+    <strong>Min Retention:</strong> {{ report.jurisdiction_context.required_min_log_retention_days }}d
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Framework</th>
+        <th>Scope</th>
+        <th>Mapped Controls</th>
+        <th>Automated Posture</th>
+        <th>Pass / Warn / Fail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fw_id, fw in report.framework_readiness.items() %}
+      <tr>
+        <td><strong>{{ fw.name }}</strong> <span class="small">({{ fw.version }})</span></td>
+        <td><code>{{ fw.jurisdiction_code }}</code></td>
+        <td>{{ fw.controls_mapped }} controls ({{ fw.rules_applicable }} technical checks)</td>
+        <td>
+          {% if fw.readiness_pct is not none %}
+          <div class="bar-bg"><div class="bar-fill" style="width: {{ fw.readiness_pct }}%"></div></div>
+          <strong>{{ fw.readiness_pct }}%</strong>
+          {% else %}
+          <span class="badge badge-NOT_APPLICABLE">Manual / N/A</span>
+          {% endif %}
+        </td>
+        <td>{{ fw.passed }} / {{ fw.warned }} / {{ fw.failed }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>2. 7-Spectrum Scorecard</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Spectrum</th>
+        <th>Score</th>
+        <th>Passed</th>
+        <th>Warned</th>
+        <th>Failed</th>
+        <th>Monthly Savings</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in report.spectrum_summaries %}
+      <tr>
+        <td><strong>{{ s.label }}</strong></td>
+        <td><strong>{{ s.score_pct }}%</strong></td>
+        <td>{{ s.passed }}</td>
+        <td>{{ s.warned }}</td>
+        <td>{{ s.failed }}</td>
+        <td>${{ "%.2f"|format(s.est_monthly_savings_usd) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>3. Prioritized Modern AWS Workways &amp; Cost Savings</h2>
+  {% if report.workway_recommendations %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Rule &amp; Better Workway</th>
+        <th>Affected Resources</th>
+        <th>Savings / Effort</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for rec in report.workway_recommendations %}
+      <tr>
+        <td><strong>{{ rec.priority_rank }}</strong></td>
+        <td>
+          <strong>{{ rec.rule_id }}: {{ rec.title }}</strong>
+          {% if rec.aws_feature_name %}<div class="small">Feature: {{ rec.aws_feature_name }}</div>{% endif %}
+          <div>{{ rec.recommended_workway }}</div>
+          {% if rec.cli_command %}<pre>{{ rec.cli_command }}</pre>{% endif %}
+        </td>
+        <td><code>{{ rec.affected_resources | join(", ") }}</code></td>
+        <td>
+          <strong>${{ "%.2f"|format(rec.est_monthly_savings_usd) }}/mo</strong><br />
+          <span class="small">${{ "%.2f"|format(rec.est_annual_savings_usd) }}/yr | Effort: {{ rec.effort_level }}</span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="small">Zero failing or warning rules detected.</p>
+  {% endif %}
+
+  <h2>4. Detailed Findings &amp; Evidence Register</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Status / Sev</th>
+        <th>Rule &amp; Frameworks</th>
+        <th>Resource &amp; Region</th>
+        <th>Evidence &amp; Remediation</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in report.findings %}
+      <tr>
+        <td>
+          <span class="badge badge-{{ f.status.value }}">{{ f.status.value }}</span>
+          <span class="badge badge-{{ f.severity.value }}">{{ f.severity.value }}</span>
+        </td>
+        <td>
+          <strong>{{ f.rule_id }}</strong> — {{ f.rule_title }}
+          <div class="small">{{ f.framework_refs | join(", ") }}</div>
+        </td>
+        <td><code>{{ f.resource_id }}</code><br /><span class="small">{{ f.region }}</span></td>
+        <td>
+          {{ f.message }}
+          {% if f.status.value in ["FAIL", "WARN"] %}
+          <div class="small"><strong>Fix:</strong> {{ f.remediation_summary }}</div>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="small">
+    <strong>Verification Boundary:</strong> Automated technical checks cover AWS configuration telemetry (read-only APIs). Organizational governance controls (DPO appointment, DPIAs, pen-test PDFs, vendor DPAs) require manual attestation alongside this evidence export. FinOps figures are deterministic pricing heuristics.
+  </p>
+</div>
+</body>
+</html>

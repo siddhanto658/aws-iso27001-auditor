@@ -1,0 +1,166 @@
+# Latest AWS Features, Security Guardrails & Cost/Resource-Efficient Guidelines (Through 2026)
+aws_features:
+  - id: vpc-block-public-access
+    name: Amazon VPC Block Public Access (VPC BPA)
+    service: Amazon VPC
+    category: security
+    release_era: "2024-2026"
+    aws_guideline: Enable VPC Block Public Access at the account or VPC level in bidirectional or ingress-only mode to enforce declarative prevention of accidental public internet exposure via IGW/EIGW.
+    cost_impact_summary: Zero cost ($0); prevents costly unauthorized public egress and NAT/IGW misrouting.
+    security_impact_summary: Eliminates accidental public exposure even if route tables or Security Groups are misconfigured.
+    doc_url: https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html
+    last_verified: "2026-12-09"
+
+  - id: security-hub-cspm-v5
+    name: AWS Security Hub CSPM & CIS v5.0 / Essentials
+    service: AWS Security Hub
+    category: security
+    release_era: "2025-2026"
+    aws_guideline: Enable AWS Security Hub with AWS Foundational Security Best Practices (FSBP) and CIS AWS Foundations Benchmark v5.0.0 across active regions.
+    cost_impact_summary: Security Hub Resource Units pricing aligns spend with core assets rather than noisy individual checks.
+    security_impact_summary: Centralizes continuous multi-framework compliance evaluation (CIS v5, PCI DSS v4.0.1, NIST, ISO mapping).
+    doc_url: https://docs.aws.amazon.com/securityhub/latest/userguide/
+    last_verified: "2026-12-09"
+
+  - id: graviton4-compute
+    name: AWS Graviton4 Processors (C8g, M8g, R8g & Arm64 Lambda/Fargate)
+    service: Amazon EC2 / Lambda / ECS / RDS
+    category: cost_finops
+    release_era: "2024-2026"
+    aws_guideline: Prefer AWS Graviton3/Graviton4 (arm64) instances for EC2, RDS, ElastiCache, ECS Fargate, and AWS Lambda over legacy x86 families (t2, m4, c4, m5).
+    cost_impact_summary: Delivers 20%-40% better price-performance and up to 60% lower energy consumption per workload.
+    security_impact_summary: Includes always-on memory encryption and pointer authentication hardware security.
+    doc_url: https://aws.amazon.com/ec2/graviton/
+    last_verified: "2026-12-09"
+
+  - id: cost-optimization-hub
+    name: AWS Cost Optimization Hub & Cost Efficiency Metric
+    service: AWS Billing & Cost Management
+    category: cost_finops
+    release_era: "2025-2026"
+    aws_guideline: Enable Cost Optimization Hub and Compute Optimizer to track the Cost Efficiency Metric and consolidate idle, rightsizing, and Savings Plans actions.
+    cost_impact_summary: Typically identifies 15%-35% immediate monthly waste across idle EBS, over-provisioned compute, and uncovered SP spend.
+    security_impact_summary: Decommissioning idle/zombie resources shrinks the attack surface simultaneously.
+    doc_url: https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html
+    last_verified: "2026-12-09"
+
+  - id: ebs-gp3-modernization
+    name: Amazon EBS gp3 Volumes & Default Encryption
+    service: Amazon EBS
+    category: cost_finops
+    release_era: "2023-2026"
+    aws_guideline: Enable EBS encryption by default in every active region and migrate legacy gp2 volumes to gp3 with decoupled IOPS/throughput.
+    cost_impact_summary: Immediate ~20% per-GB baseline storage savings ($0.08/GB vs $0.10/GB) plus free 3,000 IOPS baseline.
+    security_impact_summary: Account-wide default KMS encryption prevents unencrypted block storage drift.
+    doc_url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+    last_verified: "2026-12-09"
+
+  - id: vpc-gateway-endpoints
+    name: VPC Gateway Endpoints for S3 & DynamoDB (Zero-NAT Egress)
+    service: Amazon VPC
+    category: cost_finops
+    release_era: "2023-2026"
+    aws_guideline: Attach free Gateway VPC Endpoints for S3 and DynamoDB to all private route tables instead of routing AWS API traffic through NAT Gateways.
+    cost_impact_summary: Eliminates $0.045/GB NAT Gateway data-processing charges and cross-AZ NAT transfer fees for S3/DDB traffic.
+    security_impact_summary: Keeps S3/DynamoDB traffic strictly on the AWS private backbone with Endpoint Policies.
+    doc_url: https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html
+    last_verified: "2026-12-09"
+
+  - id: s3-intelligent-tiering-lifecycle
+    name: Amazon S3 Intelligent-Tiering, Lifecycle & Storage Lens
+    service: Amazon S3
+    category: cost_finops
+    release_era: "2024-2026"
+    aws_guideline: Configure S3 Intelligent-Tiering or explicit Lifecycle expiration rules (including AbortIncompleteMultipartUpload) and S3 Storage Lens visibility.
+    cost_impact_summary: Automatically shifts cold objects to Infrequent/Archive tiers saving 40%-70% on S3 storage with zero retrieval fees in Intelligent-Tiering.
+    security_impact_summary: Enforces data minimization and bounded retention windows required by GDPR Art. 5 and India DPDP Act.
+    doc_url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html
+    last_verified: "2026-12-09"
+
+  - id: s3-object-lock-worm
+    name: Amazon S3 Object Lock (WORM Compliance Mode) & Default BPA
+    service: Amazon S3
+    category: security
+    release_era: "2024-2026"
+    aws_guideline: Enforce account-level S3 Block Public Access and use S3 Object Lock (WORM) on audit/CloudTrail/financial log buckets.
+    cost_impact_summary: Prevents costly ransomware data-destruction incidents and audit rework.
+    security_impact_summary: Guarantees tamper-proof log integrity for ISO 27001, RBI, DORA, and CERT-In 180-day forensic investigations.
+    doc_url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+    last_verified: "2026-12-09"
+
+  - id: iam-access-analyzer-unused
+    name: IAM Access Analyzer (External + Unused Access Findings)
+    service: AWS IAM
+    category: security
+    release_era: "2024-2026"
+    aws_guideline: Enable both External Access and Unused Access analyzers to automatically surface overly broad roles, stale permissions, and cross-account trust risks.
+    cost_impact_summary: Reduces manual GRC audit prep and quarterly access-review engineering hours.
+    security_impact_summary: Enforces continuous least-privilege verification across IAM roles, S3 buckets, and KMS keys.
+    doc_url: https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html
+    last_verified: "2026-12-09"
+
+  - id: iam-identity-center-federation
+    name: AWS IAM Identity Center (SSO) & OIDC Short-Lived Credentials
+    service: AWS IAM Identity Center
+    category: security
+    release_era: "2024-2026"
+    aws_guideline: Replace long-lived IAM user access keys with IAM Identity Center SSO for humans and GitHub/CI OIDC or STS AssumeRole with ExternalId for workloads.
+    cost_impact_summary: Zero credential-rotation overhead and eliminates breach recovery costs from leaked static keys.
+    security_impact_summary: Eliminates static credential sprawl and enforces MFA + short-lived STS tokens.
+    doc_url: https://docs.aws.amazon.com/singlesignon/latest/userguide/
+    last_verified: "2026-12-09"
+
+  - id: ec2-imdsv2-mandatory
+    name: EC2 Instance Metadata Service v2 (IMDSv2) Required
+    service: Amazon EC2
+    category: security
+    release_era: "2024-2026"
+    aws_guideline: Require IMDSv2 (HttpTokens=required) across all EC2 instances and launch templates via account/AMI defaults or SCPs.
+    cost_impact_summary: Zero cost ($0); prevents SSRF-driven credential theft and crypto-mining billing spikes.
+    security_impact_summary: Blocks SSRF attacks from stealing temporary IAM instance role credentials.
+    doc_url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html
+    last_verified: "2026-12-09"
+
+  - id: bedrock-guardrails-residency
+    name: Amazon Bedrock Guardrails, Invocation Logging & Residency Controls
+    service: Amazon Bedrock
+    category: ai_governance
+    release_era: "2025-2026"
+    aws_guideline: Enable Bedrock Model Invocation Logging to encrypted S3/CloudWatch, attach Bedrock Guardrails (PII redaction & prompt-attack filtering), and pin inference profiles inside approved jurisdiction boundaries.
+    cost_impact_summary: Prevents runaway prompt abuse/token waste and reduces compliance fines under EU AI Act & DPDP.
+    security_impact_summary: Enforces AI safety, PII redaction, prompt-injection defense, and cross-border inference sovereignty.
+    doc_url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    last_verified: "2026-12-09"
+
+  - id: backup-vault-lock
+    name: AWS Backup Vault Lock & Cross-Region Recovery
+    service: AWS Backup
+    category: resiliency
+    release_era: "2024-2026"
+    aws_guideline: Protect critical RDS/EBS/EFS backups using AWS Backup Vault Lock in Compliance mode within jurisdiction-approved regions.
+    cost_impact_summary: Automated backup lifecycle expiration avoids unbounded snapshot accumulation.
+    security_impact_summary: Guarantees ransomware-proof recoverability for DORA, NIS2, and ISO 27001 A.8.13.
+    doc_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html
+    last_verified: "2026-12-09"
+
+  - id: guardduty-runtime-monitoring
+    name: Amazon GuardDuty Runtime & S3/EKS/RDS Threat Protection
+    service: Amazon GuardDuty
+    category: observability
+    release_era: "2024-2026"
+    aws_guideline: Enable GuardDuty across all active regions with S3 Protection and Runtime Monitoring for anomalous IAM/API/container behavior.
+    cost_impact_summary: Low pay-per-event pricing compared to manual SIEM ingestion of raw VPC Flow/DNS logs.
+    security_impact_summary: Enables sub-hour detection to satisfy CERT-In 6-hour and NIS2 24-hour reporting SLAs.
+    doc_url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+    last_verified: "2026-12-09"
+
+  - id: cloudwatch-log-retention-governance
+    name: CloudWatch Logs Bounded Retention & Infrequent Access Log Class
+    service: Amazon CloudWatch
+    category: cost_finops
+    release_era: "2024-2026"
+    aws_guideline: Set explicit retention policies on all CloudWatch Log Groups aligned with regional compliance (e.g., 180d CERT-In / 365d SOC 2) and route verbose logs to the Infrequent Access (IA) class or S3 Parquet.
+    cost_impact_summary: Cuts CloudWatch log ingestion/storage costs by 50%+ and stops unbounded 'Never Expire' storage growth.
+    security_impact_summary: Balances forensic readiness with GDPR/DPDP storage-limitation obligations.
+    doc_url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html
+    last_verified: "2026-12-09"

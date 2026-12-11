@@ -1,0 +1,18 @@
+# Example Company Footprint Profile for CloudAegis AWS Auditor
+company_name: "FinPulse Technologies Pvt Ltd"
+operating_countries:
+  - IN   # India (DPDP Act 2023 + Rules, CERT-In Directions, RBI for fintech)
+  - EU   # European Union customers / footprint (GDPR, NIS2, DORA, EU AI Act)
+customer_regions:
+  - IN
+  - EU
+industry: fintech       # saas | fintech | banking | healthcare | ai | ecommerce | public_sector
+company_stage: startup  # startup | growth | enterprise
+uses_ai_workloads: true
+processes_payment_cards: true
+processes_health_data: false
+preferred_aws_regions:
+  - ap-south-1          # Mumbai
+  - ap-south-2          # Hyderabad
+  - eu-central-1        # Frankfurt
+monthly_aws_spend_usd: 4500.0

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local SQLite databases & generated audit outputs
+*.db
+*.sqlite
+*.sqlite3
+reports/
+out/
+.aws_audit/
+company_profile.yaml
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
